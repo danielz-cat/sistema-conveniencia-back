@@ -12,5 +12,8 @@ export const usuario = [
     senha: "492"
 }
 ];
-
 module.exports = {usuario};
+export const dadosValidos = {
+    "email": "daniel@gmail.com"
+    "senha": 222
+}
