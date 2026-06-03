@@ -1,8 +1,10 @@
 import express from "express";
-import {usuario} from "../src/data/mock"
+import { dadosValidos, usuario } from "../src/data/mock"
 
 const app = express();
 const PORT = 3000;
+
+app.use(express.json());
 
 app.get("/", (req, res) => {
   res.send("Ta funcionando");
@@ -17,19 +19,24 @@ app.get("/efetuarlogin", (requisicao, resposta) => {
   return resposta.status(200).json(usuario)
 });
 
+app.post("/efetuarlogin/lgp", (req, res) => {
+  const { email, senha } = req.body;
+
+  if (email !== dadosValidos.email || senha !== dadosValidos.senha) {
+    return res.status(401).json({
+      mensagem: "Email ou senha invalidos"
+    });
+  }
+
+  return res.status(200).json({
+    mensagem: "Login efetuado com sucesso"
+  });
+});
+
 //delete ou get
 app.get("/listarusuarios{/:codigo}", (req, res) =>{
   const codigo = req.params.codigo;
 
-    //if (codigo == null || codigo == "") {
-    //return res.status(200).json(usuario)
- // }
-
-  //for (let i = 0; i < usuario.length; i++) {
-    // if (usuario[i].codigo === Number(codigo)){
-      //return res.status(200).json(usuario[i]);
-     //}
-  //}
   let encontrei;
   for (let busca of usuario){
     if(busca.codigo == Number(codigo)){
