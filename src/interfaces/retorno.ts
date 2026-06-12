@@ -1,3 +1,3 @@
-export interface retornointerface{
+export interface retornoInterface{
     mensagem: string;
 }

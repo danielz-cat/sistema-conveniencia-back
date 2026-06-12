@@ -1,4 +1,4 @@
 export interface Login{
-    login:string;
+    email:string;
     senha:string;
 }
