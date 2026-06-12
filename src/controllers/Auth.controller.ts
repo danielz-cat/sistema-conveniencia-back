@@ -1,0 +1,28 @@
+import { Request, Response } from "express";
+import { retornoInterface } from "../interfaces/retorno";
+import { dadosValidos, usuario } from "../data/mock";
+import { Login } from "../interfaces/login";
+import { AuthService } from "../services/AuthService";
+
+
+
+
+export class Authcontroller{
+
+    constructor(private authService = new AuthService()){}
+        
+    async login (req: Request, res: Response)  {
+      const{email, senha}:Login = req.body;
+    
+      const retorne:retornoInterface = {
+         mensagem:"erro no login"
+      }
+    
+      if(email != null &&
+        email == dadosValidos.email){
+         return res.status(200).json(usuario) 
+        }
+      const retorno = this.authService.login({ email, senha});
+      return res.status(200).json(retorno);
+    };
+}

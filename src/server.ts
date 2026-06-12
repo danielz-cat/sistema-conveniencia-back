@@ -1,6 +1,7 @@
-import express from "express";
-import {dadosValidos, usuario} from "../src/data/mock"
-import { retornointerface } from "./interfaces/retorno";
+import express, { Router } from "express";
+import { dadosValidos, usuario } from "../src/data/mock";
+import { Login } from "./interfaces/login";
+import { retornoInterface } from "./interfaces/retorno";
 
 const app = express();
 const PORT = 3000;
@@ -8,20 +9,17 @@ const PORT = 3000;
 app.get("/", (req, res) => {
   res.send("Ta funcionando");
 });
+app.use(express.json());
+app.use("/autentificacao", Router)
 
-app.get("/efetuarlogin", (req, res) => {
-  const{email, senha}:Login = req.body;
+app.get("/efetuarlogin/2", (req, res) => {
+  const usuario ={
+    idade: 20,
+    usuario: "daniel",
+    comida: "batata"
+  };
 
-  const retorne:retornointerface => {
-    
-  }
-
-  if(email != null &&
-    email == dadosValidos.email){
-     return res.status(200).json(usuario) 
-    }
-  
-  return res.status(500).json("falha no login")
+  return res.status(200).json(usuario);
 });
 
 //delete ou get
