@@ -17,3 +17,18 @@ export const dadosValidos = {
     email: "daniel@gmail.com",
     senha: "222"
 }
+
+export const produtos = [
+    {
+        codigo: 1,
+        nome: "Coca-Cola",
+        valor: 8.5,
+        quantidade: 10
+    },
+    {
+        codigo: 2,
+        nome: "Salgadinho",
+        valor: 6,
+        quantidade: 15
+    }
+];
