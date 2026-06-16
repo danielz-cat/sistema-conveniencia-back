@@ -2,6 +2,7 @@ import express, { Router } from "express";
 import { dadosValidos, usuario } from "../src/data/mock";
 import { Login } from "./interfaces/login";
 import { retornoInterface } from "./interfaces/retorno";
+import produtosRouter from "./routes/Produtos.route";
 
 const app = express();
 const PORT = 3000;
@@ -11,16 +12,8 @@ app.get("/", (req, res) => {
 });
 app.use(express.json());
 app.use("/autentificacao", Router)
+app.use("/produtos", produtosRouter);
 
-app.get("/efetuarlogin/2", (req, res) => {
-  const usuario ={
-    idade: 20,
-    usuario: "daniel",
-    comida: "batata"
-  };
-
-  return res.status(200).json(usuario);
-});
 
 //delete ou get
 app.get("/listarusuarios{/:codigo}", (req, res) =>{
