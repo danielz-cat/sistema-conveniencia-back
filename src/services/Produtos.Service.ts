@@ -6,7 +6,7 @@ export class ProdutosService {
         return produtos
     }
 
-    buscarPorCodigo(codigo: number){
+    buscarProduto(codigo: number){
         const produto = produtos.find((produto) => produto.codigo === codigo);
         
         if(!produto){
