@@ -11,9 +11,9 @@ export class ProdutosController {
         return res.status(200).json(produtos);
     }
 
-    buscarPorCodigo(req: Request, res: Response) {
+    buscarProduto(req: Request, res: Response) {
         const codigo = Number(req.params.codigo);
-        const produto = produtosService.buscarPorCodigo(codigo);
+        const produto = produtosService.buscarProduto(codigo);
 
         return res.status(200).json(produto);
     }
@@ -25,3 +25,14 @@ export class ProdutosController {
         return res.status(201).json(retorno);
     }
 }
+
+/* buscarprodutopordescricao(pesquisa:anny):produtointerface[]{
+
+let encontrei:produto interface | null = null;
+for(let p of produtos){
+if(pesquisa == p.descricao){
+    encontrei = p;
+    } 
+    }
+    return [encontrei];
+    }
