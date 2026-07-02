@@ -1,3 +1,5 @@
+import { Produtos } from "../interfaces/produtos";
+
 export const usuario = [
 {   codigo: 1, 
     nome: "daniel", 
@@ -17,3 +19,19 @@ export const dadosValidos = {
     email: "daniel@gmail.com",
     senha: "222"
 }
+
+export const produtos:Produtos[] = [
+    {
+        codigo: 1,
+        nome: "Coca-Cola",
+        valor: 8.5,
+        quantidade: 10
+    },
+    {
+        codigo: 2,
+        nome: "Salgadinho",
+        valor: 6,
+        quantidade: 15
+    }
+];
+
