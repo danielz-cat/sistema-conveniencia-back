@@ -3,6 +3,7 @@ import { retornoInterface } from "../interfaces/retorno";
 import { dadosValidos, usuario } from "../data/mock";
 import { Login } from "../interfaces/login";
 import { AuthService } from "../services/AuthService";
+import { gerartoken } from "../server";
 
 
 
@@ -20,6 +21,8 @@ export class Authcontroller{
     
       if(email != null &&
         email == dadosValidos.email){
+          const token = gerartoken(18);
+          
          return res.status(200).json(usuario) 
         }
       const retorno = this.authService.login({ email, senha});
