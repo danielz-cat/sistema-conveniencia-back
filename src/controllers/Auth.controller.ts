@@ -22,8 +22,8 @@ export class Authcontroller{
       if(email != null &&
         email == dadosValidos.email){
           const token = gerartoken(18);
-          
-         return res.status(200).json(usuario) 
+
+         return {mensagem: "Login realizado com sucesso", token: token};
         }
       const retorno = this.authService.login({ email, senha});
       return res.status(200).json(retorno);
