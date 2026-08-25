@@ -21,7 +21,8 @@ export class Authcontroller{
     
       if(email != null &&
         email == dadosValidos.email){
-          const token = gerartoken(18);
+          const idusuario = 18;
+          const token = gerartoken(idusuario);
 
          return {mensagem: "Login realizado com sucesso", token: token};
         }

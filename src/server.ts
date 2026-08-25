@@ -7,7 +7,7 @@ import 'dotenv/config';
 import jwt from "jsonwebtoken";
 
 const app = express();
-const PORT = process.env.PORTA ?? 3000;
+const PORT = process.env.PORTA ?? 8080;
 const SENHA = process.env.SENHA_JWT as string;
 
 export function gerartoken(codigousuario: number){
