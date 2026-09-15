@@ -1,15 +1,16 @@
 import { dadosValidos, usuario } from "../data/mock"
-import { Login } from "../interfaces/login"
+import { Logininterface } from "../interfaces/loginInterface"
 import { retornoInterface } from "../interfaces/retorno"
-
+import { gerartoken } from "../jwt/jwt";
 
 export class AuthService{
-    async login ({email, senha}:Login)  {
-      if(senha == dadosValidos.senha && 
-        email == dadosValidos.email){
-         return "login funcionando"
-        }
+  
+  private repository: new UsuarioRepository();
+
+    async login ({email, senha}:Logininterface):Promise<retornoInterface<{ token: string}>> {
+      const usuario = await this.repository.buscarusuarioPorcodigo(1);
+      const token = gerartoken(usuario);
       
-      return "usuario nao cadastrado"
+      return { mensagem: "Login realizado com sucesso", dados: { token } };
     };
 }

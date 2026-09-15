@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { retornoInterface } from "../interfaces/retorno";
 import { dadosValidos, usuario } from "../data/mock";
-import { Login } from "../interfaces/login";
+import { Login } from "../interfaces/loginInterface";
 import { AuthService } from "../services/AuthService";
 import { gerartoken } from "../server";
 
