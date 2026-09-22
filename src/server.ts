@@ -8,6 +8,7 @@ import jwt from "jsonwebtoken";
 import { validarToken } from "./jwt/jwt";
 import Authroute from "./routes/Authroute";
 import cors from "cors";
+import usuarioRouter from "./routes/UsuarioRoute";
 
 const app = express();
 const PORT = process.env.PORTA ?? 3000;
@@ -23,7 +24,7 @@ app.use(
 app.use(express.json());
 
 app.use("/autentificacao", Authroute); 
-//app.use("/login", Authroute);
+app.use("/usuario", usuarioRouter);
 app.use("/produtos", produtosRouter);
 
 app.listen(PORT, () => {
