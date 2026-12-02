@@ -1,8 +1,7 @@
 import { IUsuario } from "../model/iUsuario";
-import { BancoDados } from "./BancoDados";
+import { BaseRepository } from "./BancoDados";
 
-export class UsuarioRepository extends BancoDados<IUsuario> {
-  protected tabela = "tb_usuario";
+export class UsuarioRepository extends BaseRepository<IUsuario> {
   
     async validarNomeUsuario(nome: string): Promise<boolean | null> {
     return await this.executarSqlUnico(
@@ -10,6 +9,18 @@ export class UsuarioRepository extends BancoDados<IUsuario> {
         [nome] 
     )
   }
+  async buscarTodos(): Promise<IUsuario[]> {
+    return await this.executarSql<IUsuario>(
+      "SELECT * FROM tb_usuario"
+    );
+  }
+  async buscarPorId(id: number): Promise<IUsuario | null> {
+    return await this.executarSqlUnico<IUsuario>(
+      "SELECT * FROM tb_usuario WHERE ID_usuario = $1",
+      [id]
+    );
+  }
+
   async salvar(dados: Omit<IUsuario, "id">): Promise<IUsuario> {
     const a = await this.executarSqlUnico<IUsuario>(
       "Insert into tb_usuario (ID_usuario, TX_email, TX_senha, TX_nome) values ( $1, $2, $3) returning *",
@@ -31,4 +42,12 @@ export class UsuarioRepository extends BancoDados<IUsuario> {
   }
 
 
+  async deletar(id: number): Promise<boolean> {
+    const a = await this.executarSql<IUsuario>(
+      "delete from tb_usuario where ID_usuario = $1",
+      [id]
+    );
+
+    return a.length > 0;
+  }
 }
