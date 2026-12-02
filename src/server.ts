@@ -1,4 +1,4 @@
-import express, { Router, NextFunction, Request, Response } from "express";
+﻿import express, { Router, NextFunction, Request, Response } from "express";
 import { dadosValidos, usuario } from "../src/data/mock";
 import { Login } from "./interfaces/loginInterface";
 import { retornoInterface } from "./interfaces/retorno";
@@ -30,3 +30,4 @@ app.use("/produtos", produtosRouter);
 app.listen(PORT, () => {
   console.log(`Servidor rodando em http://localhost:${PORT}`);
 });
+

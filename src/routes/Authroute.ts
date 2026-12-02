@@ -1,10 +1,9 @@
-import { Router } from "express";
+﻿import { Router } from "express";
 import { Authcontroller } from "../controllers/Auth.controller";
 
 const router = Router ();
 const authcontroler = new Authcontroller();
 
-router.get("/efetuarlogin", authcontroler.login );
+router.post("/efetuarlogin", authcontroler.login );
 
-export default Router;
- 
+export default router;

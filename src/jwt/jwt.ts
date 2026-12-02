@@ -1,31 +1,51 @@
-import jwt from "jsonwebtoken";
+﻿import jwt from "jsonwebtoken";
 import 'dotenv/config';
 
-export function gerartoken(codigousuario: number){
-  const token = jwt.sign(
-    {
-      usuario: codigousuario
-    },
-    SENHA,
-    {
-      expiresIn: "1h"
-    }
-  );
+export type Perfil = "admin" | "usuario";
 
-  return token;
+export interface DadosToken {
+  usuario: number;
+  perfil: Perfil;
 }
 
-export function validarToken(token: string) {
-  let retorno = false;
+function obterSegredo(): string {
+  const segredo = process.env.SENHA_JWT;
+  if (!segredo) throw new Error("A variÃ¡vel SENHA_JWT nÃ£o estÃ¡ configurada");
+  return segredo;
+}
 
-try {
-  const dados = jwt.verify(token, SENHA, );
-  retorno = dados.usuario > 0;
+export function gerartoken(codigousuario: number, perfil: Perfil = "usuario"): string {
+  return jwt.sign(
+    { usuario: codigousuario, perfil },
+    obterSegredo(),
+    { expiresIn: "1h" }
+  );
+}
 
-}catch(){
-  console.log("Token inválido");
+export function validarToken(token: string): DadosToken | null {
+  try {
+    const dados = jwt.verify(token, obterSegredo());
+    if (
+      typeof dados === "string" ||
+      typeof dados.usuario !== "number" ||
+      (dados.perfil !== "admin" && dados.perfil !== "usuario")
+    ) {
+      return null;
+    }
+    return { usuario: dados.usuario, perfil: dados.perfil };
+  } catch {
+    return null;
+  }
+}
+
+/*
+  console.log("Token invÃ¡lido");
 }
 
   return retorno;
 }
+*/
+
+
+
 

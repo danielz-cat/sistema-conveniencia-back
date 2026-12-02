@@ -1,32 +1,22 @@
-import { Request, Response } from "express";
-import { retornoInterface } from "../interfaces/retorno";
-import { dadosValidos, usuario } from "../data/mock";
-import { Login } from "../interfaces/loginInterface";
-import { AuthService } from "../services/AuthService";
-import { gerartoken } from "../server";
+﻿import { Request, Response } from "express";
+import { dadosValidos } from "../data/mock";
+import { Logininterface } from "../interfaces/loginInterface";
+import { gerartoken } from "../jwt/jwt";
 
 
 
 
 export class Authcontroller{
 
-    constructor(private authService = new AuthService()){}
-        
     async login (req: Request, res: Response)  {
-      const{email, senha}:Login = req.body;
+      const { email, senha } = req.body as Partial<Logininterface>;
     
-      const retorne:retornoInterface = {
-         mensagem:"erro no login"
-      }
-    
-      if(email != null &&
-        email == dadosValidos.email){
+      if(email === dadosValidos.email && senha === dadosValidos.senha){
           const idusuario = 18;
-          const token = gerartoken(idusuario);
+          const token = gerartoken(idusuario, "admin");
 
-         return {mensagem: "Login realizado com sucesso", token: token};
+         return res.status(200).json({mensagem: "Login realizado com sucesso", token});
         }
-      const retorno = this.authService.login({ email, senha});
-      return res.status(200).json(retorno);
+      return res.status(401).json({ mensagem: "Email ou senha inválidos" });
     };
 }

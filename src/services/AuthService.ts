@@ -1,4 +1,4 @@
-import { dadosValidos, usuario } from "../data/mock"
+﻿import { dadosValidos, usuario } from "../data/mock"
 import { Logininterface } from "../interfaces/loginInterface"
 import { retornoInterface } from "../interfaces/retorno"
 import { gerartoken } from "../jwt/jwt";
