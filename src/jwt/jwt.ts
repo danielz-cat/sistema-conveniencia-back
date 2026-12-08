@@ -10,7 +10,7 @@ export interface DadosToken {
 
 function obterSegredo(): string {
   const segredo = process.env.SENHA_JWT;
-  if (!segredo) throw new Error("A variÃ¡vel SENHA_JWT nÃ£o estÃ¡ configurada");
+  if (!segredo) throw new Error("A variável de ambiente SENHA_JWT não está definida.");
   return segredo;
 }
 
@@ -37,14 +37,6 @@ export function validarToken(token: string): DadosToken | null {
     return null;
   }
 }
-
-/*
-  console.log("Token invÃ¡lido");
-}
-
-  return retorno;
-}
-*/
 
 
 

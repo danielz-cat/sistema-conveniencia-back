@@ -5,16 +5,16 @@ export function middleware(req: Request, res: Response, proximafuncao: NextFunct
   const authorization = req.headers.authorization?.replace(/^Bearer\s+/i, "");
 
   if(!authorization){
-    console.log("autorizaÃ§Ã£o nÃ£o Ã© valida");
-    return res.status(401).json({mensagem: "NÃ£o autorizado"});
+    console.log("autorizacao invalida");
+    return res.status(401).json({mensagem: "Nao autorizado"});
   }
 
   if(validarToken(authorization)?.perfil === "admin"){
     proximafuncao();
 
   }else{
-    console.log("autorizaÃ§Ã£o nÃ£o Ã© valida");
-    return res.status(401).json({mensagem: "NÃ£o autorizado"});
+    console.log("autorizacao invalida");
+    return res.status(401).json({mensagem: "Nao autorizado"});
   }
  return;
 }

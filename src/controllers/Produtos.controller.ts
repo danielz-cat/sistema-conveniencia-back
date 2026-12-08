@@ -26,15 +26,4 @@ export class ProdutosController {
     }
 }
 
-/* buscarprodutopordescricao(pesquisa:anny):produtointerface[]{
-
-let encontrei:produto interface | null = null;
-for(let p of produtos){
-if(pesquisa == p.descricao){
-    encontrei = p;
-    } 
-    }
-    return [encontrei];
-    }
-*/
 
