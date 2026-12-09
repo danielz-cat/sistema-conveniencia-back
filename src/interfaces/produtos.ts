@@ -1,5 +1,6 @@
 export interface Produtos {
-    codigo: number;
+    codigo?: number;
+    id?: number;
     nome: string;
     valor: number;
     quantidade: number;

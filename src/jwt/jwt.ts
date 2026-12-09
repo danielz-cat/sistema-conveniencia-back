@@ -1,7 +1,10 @@
 ﻿import jwt from "jsonwebtoken";
 import 'dotenv/config';
 
-export type Perfil = "admin" | "usuario";
+export enum Perfil {
+  Admin = "admin",
+  Usuario = "usuario",
+}
 
 export interface DadosToken {
   usuario: number;
@@ -14,9 +17,9 @@ function obterSegredo(): string {
   return segredo;
 }
 
-export function gerartoken(codigousuario: number, perfil: Perfil = "usuario"): string {
+export function gerartoken(codigousuario: number | string, perfil: Perfil = Perfil.Usuario): string {
   return jwt.sign(
-    { usuario: codigousuario, perfil },
+    { usuario: Number(codigousuario), perfil },
     obterSegredo(),
     { expiresIn: "1h" }
   );
@@ -28,7 +31,7 @@ export function validarToken(token: string): DadosToken | null {
     if (
       typeof dados === "string" ||
       typeof dados.usuario !== "number" ||
-      (dados.perfil !== "admin" && dados.perfil !== "usuario")
+      (dados.perfil !== Perfil.Admin && dados.perfil !== Perfil.Usuario)
     ) {
       return null;
     }
