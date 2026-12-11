@@ -52,36 +52,20 @@ export class ProdutosRepository extends BancoDados<Produtos & { id: number }> {
       "SELECT id_categoria AS id FROM tb_categoria ORDER BY id_categoria LIMIT 1"
     );
     if (!categoria) throw new Error("Nenhuma categoria cadastrada");
-
-
-    // SEQUENCE COM DEFAULT NA TABELA 
-    // CREATE SEQUENCE IF NOT EXISTS seq_produto START WITH 1;
-    // ALTER TABLE tb_produto ALTER COLUMN tx_codigo SET DEFAULT nextval('seq_produto');
-    
-    const ultimo = await this.executarSqlUnico<{ codigo: string }>(
-      `SELECT MAX(CAST(tx_codigo AS NUMERIC))::text AS codigo
-       FROM tb_produto
-      WHERE fl_ativo = true AND tx_codigo ~ '^[0-9]+$'`
-    );
-    let proximoCodigo = 1;
-    if (ultimo?.codigo && /^\d+$/.test(ultimo.codigo)) {
-      proximoCodigo = Number(ultimo.codigo) + 1;
-    }
-
     const produto = await this.executarSqlUnico<ProdutoBanco>(
       `WITH novo AS (
-        INSERT INTO tb_produto (cd_categoria, tx_nome, tx_codigo, vl_valor)
-        VALUES ($1, $2, $3, $4)
+       INSERT INTO tb_produto (cd_categoria, tx_nome, vl_valor)
+       VALUES ($1, $2, $3)
         RETURNING id_produto, tx_codigo, tx_nome, vl_valor
       ), estoque AS (
         INSERT INTO tb_estoque (cd_produto, nr_quantidade)
-        SELECT id_produto, $5 FROM novo
+       SELECT id_produto, $4 FROM novo
         RETURNING cd_produto, nr_quantidade
       )
       SELECT novo.id_produto AS id, novo.tx_codigo AS codigo, novo.tx_nome AS nome,
              novo.vl_valor AS valor, estoque.nr_quantidade AS quantidade
       FROM novo JOIN estoque ON estoque.cd_produto = novo.id_produto`,
-      [categoria.id, dados.nome, String(proximoCodigo), dados.valor, dados.quantidade]
+      [categoria.id, dados.nome, dados.valor, dados.quantidade]
     );
     if (!produto) throw new Error("Não foi possível salvar o produto");
     return this.mapear(produto);

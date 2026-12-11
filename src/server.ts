@@ -1,11 +1,6 @@
-﻿import express, { Router, NextFunction, Request, Response } from "express";
-import { dadosValidos, usuario } from "../src/data/mock";
-import { Login } from "./interfaces/loginInterface";
-import { retornoInterface } from "./interfaces/retorno";
+﻿import express from "express";
 import produtosRouter from "./routes/Produtos.route";
 import 'dotenv/config';
-import jwt from "jsonwebtoken";
-import { validarToken } from "./jwt/jwt";
 import Authroute from "./routes/Authroute";
 import cors from "cors";
 import usuarioRouter from "./routes/UsuarioRoute";
@@ -17,7 +12,10 @@ const SENHA = process.env.SENHA_JWT as string;
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: [
+      "http://localhost:5173",
+      "http://127.0.0.1:5173",
+    ],
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
   })
